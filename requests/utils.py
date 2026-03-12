@@ -477,7 +477,11 @@ def get_encoding_from_headers(headers):
     :rtype: str
     """
 
-    content_type = headers.get('content-type')
+    # Case-insensitive lookup for content-type header
+    content_type = None
+    for key, value in headers.items():
+        if key.lower().replace('_', '-') == 'content-type':
+            content_type = value
 
     if not content_type:
         return None
