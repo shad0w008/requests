@@ -318,6 +318,13 @@ class RequestsCookieJar(cookielib.CookieJar, MutableMapping):
         except CookieConflictError:
             return True
 
+    def __iter__(self):
+        """Dict-like __iter__ for compatibility with MutableMapping.
+        
+        Yields cookie names (strings) instead of Cookie objects.
+        """
+        return iter(cookie.name for cookie in self)
+
     def __getitem__(self, name):
         """Dict-like __getitem__() for compatibility with client code. Throws
         exception if there are more than one cookie with name. In that case,
